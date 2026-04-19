@@ -1,0 +1,14 @@
+{% extends "trainees/parent.html" %}
+
+{% block title %}Delete Trainee{% endblock %}
+
+{% block content %}
+    <h1>Delete Trainee</h1>
+    <p>Are you sure you want to delete <strong>{{ trainee.first_name }} {{ trainee.last_name }}</strong>?</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-delete">Confirm Delete</button>
+        <a href="{% url 'traine:trainee_list' %}" class="btn btn-view">Cancel</a>
+    </form>
+{% endblock %}

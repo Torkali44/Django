@@ -1,0 +1,39 @@
+{% extends "trainees/parent.html" %}
+
+{% block title %}Trainee List{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>Trainee List</h1>
+        <a href="{% url 'traine:trainee_add' %}" class="btn btn-add">Add New Trainee</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trainee in trainees %}
+            <tr>
+                <td>{{ trainee.first_name }} {{ trainee.last_name }}</td>
+                <td>{{ trainee.email }}</td>
+                <td>{{ trainee.course.name|default:"No Course" }}</td>
+                <td>
+                    <a href="{% url 'traine:trainee_detail' trainee.id %}" class="btn btn-view">View</a>
+                    <a href="{% url 'traine:trainee_update' trainee.id %}" class="btn btn-edit">Edit</a>
+                    <a href="{% url 'traine:trainee_delete' trainee.id %}" class="btn btn-delete">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align: center;">No trainees found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

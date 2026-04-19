@@ -1,0 +1,21 @@
+{% extends "parent.html" %}
+
+{% block title %}Add Course{% endblock %}
+
+{% block content %}
+    <h1>Add New Course</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <p style="color: red; font-size: 0.8rem;">{{ field.errors.0 }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-add">Save Course</button>
+        <a href="{% url 'course:course_list' %}" class="btn btn-view">Back to List</a>
+    </form>
+{% endblock %}
