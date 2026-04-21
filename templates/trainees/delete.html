@@ -1,14 +1,21 @@
-{% extends "trainees/parent.html" %}
-
-{% block title %}Delete Trainee{% endblock %}
+{% extends 'trainees/parent.html' %}
 
 {% block content %}
-    <h1>Delete Trainee</h1>
-    <p>Are you sure you want to delete <strong>{{ trainee.first_name }} {{ trainee.last_name }}</strong>?</p>
-    
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-delete">Confirm Delete</button>
-        <a href="{% url 'traine:trainee_list' %}" class="btn btn-view">Cancel</a>
-    </form>
+<div class="card shadow-sm mx-auto border-danger" style="max-width: 500px;">
+    <div class="card-header bg-danger text-white">
+        <h3 class="mb-0">Confirm Delete</h3>
+    </div>
+    <div class="card-body text-center">
+        <p class="lead">Are you sure you want to delete trainee:</p>
+        <h4 class="mb-4 text-primary">{{ object.first_name }} {{ object.last_name }}?</h4>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                <a href="{% url 'traine:trainee_list' %}" class="btn btn-outline-secondary">No, Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
 {% endblock %}

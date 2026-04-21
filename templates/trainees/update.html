@@ -1,21 +1,31 @@
-{% extends "trainees/parent.html" %}
-
-{% block title %}Update Trainee{% endblock %}
+{% extends 'trainees/parent.html' %}
 
 {% block content %}
-    <h1>Update Trainee: {{ trainee.first_name }}</h1>
-    <form method="post">
-        {% csrf_token %}
-        {% for field in form %}
-            <div class="form-group">
-                <label>{{ field.label }}</label>
+<div class="card shadow-sm mx-auto" style="max-width: 600px;">
+    <div class="card-header bg-warning text-dark">
+        <h3 class="mb-0">Update Trainee</h3>
+    </div>
+    <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            {% for field in form %}
+            <div class="mb-3">
+                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
                 {{ field }}
                 {% if field.errors %}
-                    <p style="color: red; font-size: 0.8rem;">{{ field.errors.0 }}</p>
+                    {% for error in field.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
                 {% endif %}
             </div>
-        {% endfor %}
-        <button type="submit" class="btn btn-edit">Update Trainee</button>
-        <a href="{% url 'traine:trainee_list' %}" class="btn btn-view">Cancel</a>
-    </form>
+            {% endfor %}
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-warning">Update Trainee</button>
+                <a href="{% url 'traine:trainee_list' %}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
 {% endblock %}
