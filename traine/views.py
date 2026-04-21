@@ -1,4 +1,7 @@
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, UpdateView, DeleteView
+from django.contrib.auth.mixins import LoginRequiredMixin
 from .forms import TraineeForm
 from .models import Trainee
 
@@ -8,26 +11,27 @@ def trainee_list(request):
 
 def trainee_detail(request, pk):
     trainee = get_object_or_404(Trainee, pk=pk)
-    return render(request, 'trainees/detail.html', {'trainee': trainee, 'title': 'Trainee Detail'})
+    return render(request, 'trainees/traineedetail.html', {'trainee': trainee, 'title': 'Trainee Detail'})
 
-def trainee_add(request):
-    form = TraineeForm(request.POST or None)
-    if request.method == 'POST' and form.is_valid():
-        form.save()
-        return redirect('traine:trainee_list')
-    return render(request, 'trainees/add.html', {'form': form, 'title': 'Add Trainee'})
+class TraineeCreateView(LoginRequiredMixin, CreateView):
+    model = Trainee
+    form_class = TraineeForm
+    template_name = 'trainees/addtrainee.html'
+    success_url = reverse_lazy('traine:trainee_list')
+    extra_context = {'title': 'Add Trainee'}
 
-def trainee_update(request, pk):
-    trainee = get_object_or_404(Trainee, pk=pk)
-    form = TraineeForm(request.POST or None, instance=trainee)
-    if request.method == 'POST' and form.is_valid():
-        form.save()
-        return redirect('traine:trainee_detail', pk=trainee.pk)
-    return render(request, 'trainees/update.html', {'form': form, 'trainee': trainee, 'title': 'Update Trainee'})
+class TraineeUpdateView(LoginRequiredMixin, UpdateView):
+    model = Trainee
+    form_class = TraineeForm
+    template_name = 'trainees/update.html'
+    extra_context = {'title': 'Update Trainee'}
+    
+    def get_success_url(self):
+        return reverse_lazy('traine:trainee_detail', kwargs={'pk': self.object.pk})
 
-def trainee_delete(request, pk):
-    trainee = get_object_or_404(Trainee, pk=pk)
-    if request.method == 'POST':
-        trainee.delete()
-        return redirect('traine:trainee_list')
-    return render(request, 'trainees/delete.html', {'trainee': trainee, 'title': 'Delete Trainee'})
+class TraineeDeleteView(LoginRequiredMixin, DeleteView):
+    model = Trainee
+    template_name = 'trainees/delete.html'
+    success_url = reverse_lazy('traine:trainee_list')
+    extra_context = {'title': 'Delete Trainee'}
+
